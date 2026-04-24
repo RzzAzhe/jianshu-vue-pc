@@ -482,6 +482,11 @@
     border-radius: 4px;
     transition: all 0.3s ease;
     float: right;
+    height: 28px;
+    line-height: 28px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
   }
   .language-btn:hover,
   .font-size-btn:hover {
@@ -489,8 +494,6 @@
     background-color: rgba(234, 111, 90, 0.05);
   }
   .font-size-btn {
-    display: inline-flex;
-    align-items: center;
     gap: 4px;
   }
   .font-size-btn .el-icon-font-size {

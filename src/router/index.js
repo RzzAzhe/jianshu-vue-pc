@@ -9,6 +9,7 @@ const ArticleWrite = (resolve)=> require(['../pages/article/articleWrite.vue'],r
 const ArticleHistory = (resolve)=> require(['../pages/article/articleHistory.vue'],resolve);
 const Download = (resolve)=> require([ '../pages/download'],resolve);
 const Author = (resolve)=> require(['../pages/author'],resolve);
+const BookDetail = (resolve)=> require(['../pages/book/bookDetail.vue'],resolve);
 
 Vue.use(Router);
 
@@ -58,6 +59,11 @@ const router = new Router({
       path:'/author',
       name:'author',
       component:Author
+    },
+    {
+      path:'/bookDetail',
+      name:'bookDetail',
+      component:BookDetail
     }
   ]
 })
