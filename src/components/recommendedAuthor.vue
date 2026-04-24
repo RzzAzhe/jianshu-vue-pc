@@ -43,7 +43,6 @@
   }
  .recommended-authors .title {
     text-align: left;
-    margin-top: 7px;
   }
  .recommended-authors .title span {
     font-size: 14px;
