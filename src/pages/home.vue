@@ -176,7 +176,7 @@
   .homepage::before {
     content: '';
     position: absolute;
-    left: 645px;
+    left: 670px;
     top: 20px;
     bottom: 180px;
     width: 1px;

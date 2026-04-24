@@ -21,7 +21,26 @@
         </el-dropdown-menu>
       </el-dropdown>
      </span>
-    <span class="btn log-in language">Aa</span>
+    <el-dropdown placement="bottom" @command="changeFontSize" trigger="click">
+      <span class="btn log-in font-size-btn">
+        <i class="el-icon-font-size"></i>
+        <span class="font-size-label">{{ currentFontSizeLabel }}</span>
+      </span>
+      <el-dropdown-menu slot="dropdown">
+        <el-dropdown-item command="small">
+          <span :class="{active: currentFontSize === 'small'}">小</span>
+        </el-dropdown-item>
+        <el-dropdown-item command="medium">
+          <span :class="{active: currentFontSize === 'medium'}">中</span>
+        </el-dropdown-item>
+        <el-dropdown-item command="large">
+          <span :class="{active: currentFontSize === 'large'}">大</span>
+        </el-dropdown-item>
+      </el-dropdown-menu>
+    </el-dropdown>
+    <span class="btn log-in language-btn" @click="toggleLanguage">
+      {{ currentLanguage === 'zh' ? '中' : 'EN' }}
+    </span>
     <div class="container">
       <ul class="nav navbar-nav">
         <li class="tab" v-if="!navShow" >
@@ -106,12 +125,22 @@
         tipsList:[],
         tipsHistory:[],
         searchText:'',
+        currentLanguage: 'zh',
+        currentFontSize: 'medium',
       }
     },
     computed: {
       ...mapState({
         userInfo: state => state.Users.user
-      })
+      }),
+      currentFontSizeLabel() {
+        const labels = {
+          small: '小',
+          medium: '中',
+          large: '大'
+        };
+        return labels[this.currentFontSize];
+      }
     },
     mounted(){
       this.$store.dispatch('getUserInfo')
@@ -134,6 +163,19 @@
         {text:'测试'}
         ]
       this.tipsHistory = JSON.parse(localStorage.getItem('TipsHistory'))||[];
+      
+      // 初始化语言和字体大小设置
+      const savedLanguage = localStorage.getItem('language');
+      if (savedLanguage) {
+        this.currentLanguage = savedLanguage;
+        document.documentElement.setAttribute('data-language', savedLanguage);
+      }
+      
+      const savedFontSize = localStorage.getItem('fontSize');
+      if (savedFontSize) {
+        this.currentFontSize = savedFontSize;
+        document.documentElement.setAttribute('data-font-size', savedFontSize);
+      }
     },
     methods: {
       search() {
@@ -162,6 +204,23 @@
           this.tips = true
           el.style.width = '200px';
         }
+      },
+      toggleLanguage() {
+        this.currentLanguage = this.currentLanguage === 'zh' ? 'en' : 'zh';
+        localStorage.setItem('language', this.currentLanguage);
+        document.documentElement.setAttribute('data-language', this.currentLanguage);
+        Message.success(this.currentLanguage === 'zh' ? '已切换为中文' : 'Switched to English');
+      },
+      changeFontSize(size) {
+        this.currentFontSize = size;
+        localStorage.setItem('fontSize', size);
+        document.documentElement.setAttribute('data-font-size', size);
+        const sizeLabels = {
+          small: '小',
+          medium: '中',
+          large: '大'
+        };
+        Message.success(`字体大小已切换为：${sizeLabels[size]}`);
       }
     },
     watch: {
@@ -411,16 +470,41 @@
   .tab .menu-text{
     font-size: 16px;
   }
-  .language{
-    font-weight: 600;
-    font-size: 20px;
-    margin: 6px 6px 0 0;
+  .language-btn,
+  .font-size-btn {
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    margin: 11px 6px 0 0;
     color: #999999;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+  .language-btn:hover,
+  .font-size-btn:hover {
+    color: #ea6f5a;
+    background-color: rgba(234, 111, 90, 0.05);
+  }
+  .font-size-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .font-size-btn .el-icon-font-size {
+    font-size: 16px;
+  }
+  .font-size-label {
+    font-size: 13px;
   }
 </style>
 <style>
   .nav li.tab .el-badge__content.is-fixed {
     right: 1px;
+  }
+  .header-component .el-dropdown-menu__item span.active {
+    color: #ea6f5a;
+    font-weight: 600;
   }
 </style>
 
