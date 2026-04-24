@@ -81,6 +81,17 @@
           {src: require('../assets/img/hot5.png'), name: '旅行·在路上'},
           {src: require('../assets/img/hot6.jpg'), name: '故事'},
           {src: require('../assets/img/hot7.jpg'), name: '历史'},
+          {src: require('../assets/img/hot1.jpg'), name: '摄影'},
+          {src: require('../assets/img/hot2.jpg'), name: '美食'},
+          {src: require('../assets/img/hot3.jpg'), name: '设计'},
+          {src: require('../assets/img/hot4.jpg'), name: '音乐'},
+          {src: require('../assets/img/hot5.png'), name: '电影'},
+          {src: require('../assets/img/hot6.jpg'), name: '动漫'},
+          {src: require('../assets/img/hot7.jpg'), name: '体育'},
+          {src: require('../assets/img/hot1.jpg'), name: '健康'},
+          {src: require('../assets/img/hot2.jpg'), name: '职场'},
+          {src: require('../assets/img/hot3.jpg'), name: '教育'},
+          {src: require('../assets/img/hot4.jpg'), name: '科技'},
         ],
         articles:{
           rows:[],
@@ -152,10 +163,21 @@
     margin: 0 auto;
     padding: 20px 0 180px 30px;
     box-sizing: border-box;
+    position: relative;
+  }
+  .homepage::before {
+    content: '';
+    position: absolute;
+    left: 645px;
+    top: 20px;
+    bottom: 180px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, #e8e8e8 10%, #e8e8e8 90%, transparent);
   }
   .home-main-left {
     width: 615px;
     float: left;
+    padding-right: 30px;
   }
   .home-main-right {
     width: 280px;
@@ -217,5 +239,19 @@
   }
   .more button{
     width: 100%;
+  }
+  .home-main-right .recommended-authors {
+    margin-top: 30px;
+  }
+  .homepage .hots .hot:hover {
+    background-color: #fff5f5;
+    border-color: #ea6f5a;
+    transition: all 0.3s ease;
+  }
+  .homepage .hots .hot:hover .name {
+    color: #ea6f5a;
+  }
+  .homepage .more-hot:hover {
+    color: #ea6f5a;
   }
 </style>

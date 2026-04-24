@@ -43,19 +43,20 @@
   }
  .recommended-authors .title {
     text-align: left;
+    margin-top: 7px;
   }
  .recommended-authors .title span {
     font-size: 14px;
-    color: #969696;
+    color: #787878;
   }
  .recommended-authors .title .page-change {
     float: right;
     display: inline-block;
     font-size: 14px;
-    color: #969696;
+    color: #787878;
   }
  .recommended-authors .title .page-change:hover {
-    color: #787878;
+    color: #ea6f5a;
   }
  .recommended-authors .list {
     margin: 0 0 20px;
@@ -64,6 +65,12 @@
   }
  .recommended-authors .list  li {
     margin-top: 15px;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+ .recommended-authors .list  li:hover {
+    background-color: #fafafa;
   }
  .recommended-authors .avatar {
     float: left;
@@ -76,6 +83,10 @@
     height: 100%;
     border: 1px solid #ddd;
     border-radius: 50%;
+    transition: transform 0.3s ease;
+  }
+ .recommended-authors .avatar img:hover {
+    transform: scale(1.05);
   }
  .recommended-authors .list .follow {
     float: right;
@@ -84,11 +95,18 @@
     font-size: 13px;
     color: #42c02e;
   }
+ .recommended-authors .list .follow:hover {
+    color: #3db922;
+  }
  .recommended-authors .list .name {
     padding-top: 5px;
     margin-right: 60px;
     font-size: 14px;
     display: block;
+    transition: color 0.3s ease;
+  }
+ .recommended-authors .list .name:hover {
+    color: #ea6f5a;
   }
  .recommended-authors .list p {
     margin-top: 2px;
@@ -105,6 +123,12 @@
     background-color: #f7f7f7;
     border: 1px solid #dcdcdc;
     border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+ .recommended-authors .find-more:hover {
+    background-color: #fff5f5;
+    border-color: #ea6f5a;
+    color: #ea6f5a;
   }
 
 </style>
