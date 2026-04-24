@@ -23,7 +23,7 @@
       <div class="book-recommendations">
         <div class="section-title">图书推荐</div>
         <div class="book-list">
-          <div class="book-item" v-for="book in bookRecommendations" :key="book.title">
+          <div class="book-item" v-for="book in bookRecommendations" :key="book.title" @click="goToBookDetail(book)">
             <img :src="book.img" :alt="book.title" class="book-cover">
             <div class="book-info">
               <h4 class="book-title">{{ book.title }}</h4>
@@ -157,6 +157,16 @@
       viewMore(theme) {
         this.$store.dispatch('confirmAuthor', theme);
         this.$router.push('/author');
+      },
+      goToBookDetail(book) {
+        this.$router.push({
+          path: '/bookDetail',
+          query: {
+            title: book.title,
+            author: book.author,
+            description: book.description
+          }
+        });
       }
     },
     created() {
@@ -289,6 +299,7 @@
     border-radius: 4px;
     transition: all 0.3s ease;
     border: 1px solid transparent;
+    cursor: pointer;
   }
   .book-item:hover {
     border-color: #f5e1dc;
