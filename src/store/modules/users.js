@@ -20,6 +20,20 @@ const mutations = {
     }
     state.user = payload
   },
+  [types.SIGN_UP_USER](state,payload){
+    const userInfo = {
+      username: payload.username,
+      uid: 'user-' + Date.now(),
+      token: 'mock-token-' + Date.now(),
+      isChecked: payload.login
+    }
+    if(payload.login){
+      localStorage.setItem('userInfo',JSON.stringify(userInfo))
+    }else{
+      sessionStorage.setItem('userInfo',JSON.stringify(userInfo))
+    }
+    state.user = userInfo
+  },
   [types.LOGOUT](state,payload){
     localStorage.removeItem('userInfo')
     sessionStorage.removeItem('userInfo')

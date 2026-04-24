@@ -59,8 +59,8 @@ axios.interceptors.response.use(res => {
   if(loading){
     loading.close()
   }
-  if (error.response.status === 401) {
-    router.push({path:'/'})
+  if (error.response && error.response.status === 401) {
+    $router.push({path:'/'})
   } else {
     return Promise.reject(error)
   }

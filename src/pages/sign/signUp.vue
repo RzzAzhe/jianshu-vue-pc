@@ -57,6 +57,9 @@
 </template>
 
 <script>
+import { Message } from 'element-ui'
+import Cookies from 'js-cookie'
+
 export default {
   data(){
     return {
@@ -85,7 +88,7 @@ export default {
         tip.className = 'tooltip tooltip-error right in';
         flag +=1;
       }
-      if(this.password === '' || this.password.match(/^[a-zA-Z]\w{5,17}$/)){
+      if(this.password === '' || this.password.length < 6){
         let tip = document.getElementById('tooltip3');
         tip.className = 'tooltip tooltip-error right in';
         flag +=1;
@@ -93,7 +96,17 @@ export default {
       if(flag !== 0){
         return 0;
       }else{
-        //注册成功
+        // 注册成功
+        const uid = 'user-' + Date.now()
+        const token = 'mock-token-' + Date.now()
+        
+        // 设置 token 和 uuid
+        localStorage['token'] = token
+        this.$axios.defaults.headers.Authorization = token
+        Cookies.set('uuid', uid, {
+          expires: 1
+        })
+        
         this.$store.dispatch('signUpUser',{
           username:this.nickname,
           mobilePhone:this.mobileNumber,
@@ -101,7 +114,12 @@ export default {
           login:true
         });
         sessionStorage.setItem('isLogin','true');
-        history.back(-1);
+        Message.success('注册成功')
+        
+        // 延迟跳转，给提示留出时间
+        setTimeout(() => {
+          this.$router.push({path:'/'})
+        }, 500)
       }
     },
     //错误提示显示之后，当鼠标聚焦在输入框中，对应的错误提示不显示
