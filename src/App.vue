@@ -103,4 +103,64 @@
     border-radius: 1px;
     background: white;
   }
+
+  html[data-font-size="small"] {
+    font-size: 12px;
+  }
+  html[data-font-size="small"] body,
+  html[data-font-size="small"] .el-button,
+  html[data-font-size="small"] .el-input__inner,
+  html[data-font-size="small"] .el-dropdown-menu__item {
+    font-size: 12px;
+  }
+  html[data-font-size="small"] .tab .menu-text {
+    font-size: 14px;
+  }
+  html[data-font-size="small"] .book-title {
+    font-size: 12px;
+  }
+  html[data-font-size="small"] .book-author,
+  html[data-font-size="small"] .book-desc {
+    font-size: 10px;
+  }
+
+  html[data-font-size="medium"] {
+    font-size: 14px;
+  }
+  html[data-font-size="medium"] body,
+  html[data-font-size="medium"] .el-button,
+  html[data-font-size="medium"] .el-input__inner,
+  html[data-font-size="medium"] .el-dropdown-menu__item {
+    font-size: 14px;
+  }
+  html[data-font-size="medium"] .tab .menu-text {
+    font-size: 16px;
+  }
+  html[data-font-size="medium"] .book-title {
+    font-size: 14px;
+  }
+  html[data-font-size="medium"] .book-author,
+  html[data-font-size="medium"] .book-desc {
+    font-size: 12px;
+  }
+
+  html[data-font-size="large"] {
+    font-size: 16px;
+  }
+  html[data-font-size="large"] body,
+  html[data-font-size="large"] .el-button,
+  html[data-font-size="large"] .el-input__inner,
+  html[data-font-size="large"] .el-dropdown-menu__item {
+    font-size: 16px;
+  }
+  html[data-font-size="large"] .tab .menu-text {
+    font-size: 18px;
+  }
+  html[data-font-size="large"] .book-title {
+    font-size: 16px;
+  }
+  html[data-font-size="large"] .book-author,
+  html[data-font-size="large"] .book-desc {
+    font-size: 14px;
+  }
 </style>
