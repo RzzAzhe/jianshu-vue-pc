@@ -75,7 +75,7 @@ export default {
     })
   },
   methods:{
-    // 模拟用户数据
+    // 模拟用户数据（内置测试账号）
     getMockUsers() {
       return [
         {username: 'Lucy', password: '123456', uid: '1001', token: 'mock-token-lucy-1001'},
@@ -83,6 +83,24 @@ export default {
         {username: 'iopjkl', password: '123456', uid: '1003', token: 'mock-token-iopjkl-1003'},
         {username: 'jyf', password: '123', uid: '1004', token: 'mock-token-jyf-1004'}
       ]
+    },
+    // 获取所有用户（内置测试账号 + 已注册用户）
+    getAllUsers() {
+      const mockUsers = this.getMockUsers()
+      let registeredUsers = []
+      
+      // 从localStorage读取已注册用户
+      try {
+        const stored = localStorage.getItem('registeredUsers')
+        if (stored) {
+          registeredUsers = JSON.parse(stored)
+        }
+      } catch (e) {
+        registeredUsers = []
+      }
+      
+      // 合并并返回
+      return [...mockUsers, ...registeredUsers]
     },
     // 提交登陆信息
     submit () {
@@ -93,9 +111,9 @@ export default {
         return
       }
       
-      // 使用模拟数据进行登录验证
-      const users = this.getMockUsers()
-      const user = users.find(u => u.username === username && u.password === password)
+      // 获取所有用户（内置测试账号 + 已注册用户）
+      const allUsers = this.getAllUsers()
+      const user = allUsers.find(u => u.username === username && u.password === password)
       
       if (user) {
         // 登录成功
