@@ -100,6 +100,35 @@ export default {
         const uid = 'user-' + Date.now()
         const token = 'mock-token-' + Date.now()
         
+        // 保存用户账号密码到localStorage，用于后续登录验证
+        let registeredUsers = []
+        try {
+          const stored = localStorage.getItem('registeredUsers')
+          if (stored) {
+            registeredUsers = JSON.parse(stored)
+          }
+        } catch (e) {
+          registeredUsers = []
+        }
+        
+        // 检查用户名是否已存在
+        const userExists = registeredUsers.some(u => u.username === this.nickname)
+        if (userExists) {
+          Message.error('该用户名已被注册')
+          return 0
+        }
+        
+        // 添加新用户到已注册用户列表
+        const newUser = {
+          username: this.nickname,
+          password: this.password,
+          mobilePhone: this.mobileNumber,
+          uid: uid,
+          token: token
+        }
+        registeredUsers.push(newUser)
+        localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers))
+        
         // 设置 token 和 uuid
         localStorage['token'] = token
         this.$axios.defaults.headers.Authorization = token
@@ -114,7 +143,7 @@ export default {
           login:true
         });
         sessionStorage.setItem('isLogin','true');
-        Message.success('注册成功')
+        Message.success('注册成功，可使用该账号登录')
         
         // 延迟跳转，给提示留出时间
         setTimeout(() => {
