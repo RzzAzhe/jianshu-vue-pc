@@ -1,6 +1,26 @@
 <template>
   <div class="header-component">
     <router-link to="/" class="header-logo"><img src="../assets/img/logo.png"/></router-link>
+    <span class="btn log-in language-btn" @click="toggleLanguage">
+      {{ currentLanguage === 'zh' ? '中' : 'EN' }}
+    </span>
+    <el-dropdown placement="bottom" @command="changeFontSize" trigger="click">
+      <span class="btn log-in font-size-btn">
+        <i class="el-icon-font-size"></i>
+        <span class="font-size-label">{{ currentFontSizeLabel }}</span>
+      </span>
+      <el-dropdown-menu slot="dropdown">
+        <el-dropdown-item command="small">
+          <span :class="{active: currentFontSize === 'small'}">小</span>
+        </el-dropdown-item>
+        <el-dropdown-item command="medium">
+          <span :class="{active: currentFontSize === 'medium'}">中</span>
+        </el-dropdown-item>
+        <el-dropdown-item command="large">
+          <span :class="{active: currentFontSize === 'large'}">大</span>
+        </el-dropdown-item>
+      </el-dropdown-menu>
+    </el-dropdown>
     <router-link to="/articleWrite" class="btn write-btn"><i class="iconfont ic-write"></i>写文章</router-link>
     <router-link to="/signUp" class="btn sign-up" v-if="!navShow">注册</router-link>
     <router-link to="/signIn" class="btn log-in" v-if="!navShow">登录</router-link>
@@ -21,26 +41,6 @@
         </el-dropdown-menu>
       </el-dropdown>
      </span>
-    <el-dropdown placement="bottom" @command="changeFontSize" trigger="click">
-      <span class="btn log-in font-size-btn">
-        <i class="el-icon-font-size"></i>
-        <span class="font-size-label">{{ currentFontSizeLabel }}</span>
-      </span>
-      <el-dropdown-menu slot="dropdown">
-        <el-dropdown-item command="small">
-          <span :class="{active: currentFontSize === 'small'}">小</span>
-        </el-dropdown-item>
-        <el-dropdown-item command="medium">
-          <span :class="{active: currentFontSize === 'medium'}">中</span>
-        </el-dropdown-item>
-        <el-dropdown-item command="large">
-          <span :class="{active: currentFontSize === 'large'}">大</span>
-        </el-dropdown-item>
-      </el-dropdown-menu>
-    </el-dropdown>
-    <span class="btn log-in language-btn" @click="toggleLanguage">
-      {{ currentLanguage === 'zh' ? '中' : 'EN' }}
-    </span>
     <div class="container">
       <ul class="nav navbar-nav">
         <li class="tab" v-if="!navShow" >
