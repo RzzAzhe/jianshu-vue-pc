@@ -471,7 +471,6 @@
     font-size: 16px;
   }
   .language-btn,
-  .font-size-btn,
   .font-size-dropdown {
     cursor: pointer;
     font-weight: 500;
@@ -489,12 +488,19 @@
     align-items: center;
   }
   .language-btn:hover,
-  .font-size-btn:hover {
+  .font-size-dropdown:hover {
     color: #ea6f5a;
     background-color: rgba(234, 111, 90, 0.05);
   }
   .font-size-btn {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    line-height: normal;
+    display: inline-flex;
+    align-items: center;
     gap: 4px;
+    cursor: pointer;
   }
   .font-size-btn .el-icon-font-size {
     font-size: 16px;
