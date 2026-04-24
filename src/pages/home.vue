@@ -20,6 +20,19 @@
         </a>
         <a href="#" class="more-hot">更多热门主题<i class="iconfont ic-link"></i></a>
       </div>
+      <div class="book-recommendations">
+        <div class="section-title">图书推荐</div>
+        <div class="book-list">
+          <div class="book-item" v-for="book in bookRecommendations" :key="book.title">
+            <img :src="book.img" :alt="book.title" class="book-cover">
+            <div class="book-info">
+              <h4 class="book-title">{{ book.title }}</h4>
+              <p class="book-author">作者：{{ book.author }}</p>
+              <p class="book-desc">{{ book.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="split-line"></div>
       <!--按需加载文章-->
       <article-list :articleList="articles.rows"></article-list>
@@ -81,17 +94,12 @@
           {src: require('../assets/img/hot5.png'), name: '旅行·在路上'},
           {src: require('../assets/img/hot6.jpg'), name: '故事'},
           {src: require('../assets/img/hot7.jpg'), name: '历史'},
-          {src: require('../assets/img/hot1.jpg'), name: '摄影'},
-          {src: require('../assets/img/hot2.jpg'), name: '美食'},
-          {src: require('../assets/img/hot3.jpg'), name: '设计'},
-          {src: require('../assets/img/hot4.jpg'), name: '音乐'},
-          {src: require('../assets/img/hot5.png'), name: '电影'},
-          {src: require('../assets/img/hot6.jpg'), name: '动漫'},
-          {src: require('../assets/img/hot7.jpg'), name: '体育'},
-          {src: require('../assets/img/hot1.jpg'), name: '健康'},
-          {src: require('../assets/img/hot2.jpg'), name: '职场'},
-          {src: require('../assets/img/hot3.jpg'), name: '教育'},
-          {src: require('../assets/img/hot4.jpg'), name: '科技'},
+        ],
+        bookRecommendations: [
+          {img: require('../assets/img/editor1.png'), title: '活着', author: '余华', description: '讲述一个人和他的命运之间的友情'},
+          {img: require('../assets/img/editor2.jpg'), title: '百年孤独', author: '加西亚·马尔克斯', description: '魔幻现实主义文学的代表作'},
+          {img: require('../assets/img/editor3.jpg'), title: '追风筝的人', author: '卡勒德·胡赛尼', description: '关于友谊、背叛与救赎的感人故事'},
+          {img: require('../assets/img/editor4.png'), title: '解忧杂货店', author: '东野圭吾', description: '一个关于时间、命运与温暖的故事'},
         ],
         articles:{
           rows:[],
@@ -253,5 +261,75 @@
   }
   .homepage .more-hot:hover {
     color: #ea6f5a;
+  }
+  .book-recommendations {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #fafafa;
+    border-radius: 6px;
+  }
+  .book-recommendations .section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .book-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .book-item {
+    display: flex;
+    width: calc(50% - 10px);
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+  }
+  .book-item:hover {
+    border-color: #f5e1dc;
+    box-shadow: 0 2px 8px rgba(234, 111, 90, 0.1);
+  }
+  .book-cover {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 12px;
+  }
+  .book-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .book-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 4px 0;
+    transition: color 0.3s ease;
+  }
+  .book-item:hover .book-title {
+    color: #ea6f5a;
+  }
+  .book-author {
+    font-size: 12px;
+    color: #969696;
+    margin: 0 0 6px 0;
+  }
+  .book-desc {
+    font-size: 12px;
+    color: #787878;
+    margin: 0;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 </style>
