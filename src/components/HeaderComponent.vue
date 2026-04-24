@@ -4,7 +4,7 @@
     <span class="btn log-in language-btn" @click="toggleLanguage">
       {{ currentLanguage === 'zh' ? '中' : 'EN' }}
     </span>
-    <el-dropdown placement="bottom" @command="changeFontSize" trigger="click">
+    <el-dropdown placement="bottom" @command="changeFontSize" trigger="click" class="font-size-dropdown">
       <span class="btn log-in font-size-btn">
         <i class="el-icon-font-size"></i>
         <span class="font-size-label">{{ currentFontSizeLabel }}</span>
@@ -471,7 +471,8 @@
     font-size: 16px;
   }
   .language-btn,
-  .font-size-btn {
+  .font-size-btn,
+  .font-size-dropdown {
     cursor: pointer;
     font-weight: 500;
     font-size: 15px;
@@ -480,6 +481,7 @@
     padding: 5px 10px;
     border-radius: 4px;
     transition: all 0.3s ease;
+    float: right;
   }
   .language-btn:hover,
   .font-size-btn:hover {
