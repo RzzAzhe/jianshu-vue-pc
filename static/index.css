@@ -26,6 +26,36 @@ body {
   margin: -5px 0 15px;
   border-top: 1px solid #f0f0f0;
 }
+.homepage .homepageCarousel {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+.homepage #download-qrcode {
+  transition: all 0.3s ease;
+}
+.homepage #download-qrcode:hover {
+  background-color: #fffbf9;
+  border-color: #f5e1dc;
+}
+.homepage #download-qrcode .info .title:hover {
+  color: #ea6f5a;
+}
+.list-container li.have-img {
+  transition: background-color 0.3s ease;
+  border-radius: 4px;
+}
+.list-container li.have-img:hover {
+  background-color: #fafafa;
+}
+.list-container li.have-img>div .title {
+  transition: color 0.3s ease;
+}
+.list-container li.have-img>div .title:hover {
+  color: #ea6f5a;
+}
+.list-container .note-list .meta a:hover,
+.list-container .note-list .meta span:hover {
+  color: #ea6f5a;
+}
 /*---------------------headerComponent----------------------------*/
 
 /*------------------------homepage--------------------------*/
