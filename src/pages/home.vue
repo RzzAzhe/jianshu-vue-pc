@@ -20,6 +20,75 @@
         </a>
         <a href="#" class="more-hot">更多热门主题<i class="iconfont ic-link"></i></a>
       </div>
+
+      <div class="featured-section">
+        <div class="section-title">
+          <span class="title-text">📚 精选推荐</span>
+          <span class="subtitle">为你精选优质内容</span>
+        </div>
+        
+        <div class="recommended-books">
+          <div class="section-header">
+            <span class="section-name">热门图书</span>
+            <a href="#" class="section-more">更多图书<i class="iconfont ic-link"></i></a>
+          </div>
+          <div class="book-list">
+            <div class="book-item" v-for="book in recommendedBooks" :key="book.id">
+              <div class="book-cover">
+                <img :src="book.cover" :alt="book.title">
+              </div>
+              <div class="book-info">
+                <h4 class="book-title">{{ book.title }}</h4>
+                <p class="book-author">{{ book.author }}</p>
+                <p class="book-desc">{{ book.description }}</p>
+                <div class="book-meta">
+                  <span class="book-rating">⭐ {{ book.rating }}</span>
+                  <span class="book-readers">{{ book.readers }}人读过</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="recommended-articles">
+          <div class="section-header">
+            <span class="section-name">精选文章</span>
+            <a href="#" class="section-more">更多文章<i class="iconfont ic-link"></i></a>
+          </div>
+          <div class="article-grid">
+            <div class="article-card" v-for="article in featuredArticles" :key="article.id">
+              <div class="article-cover" v-if="article.cover">
+                <img :src="article.cover" :alt="article.title">
+              </div>
+              <div class="article-content">
+                <h4 class="article-title">{{ article.title }}</h4>
+                <p class="article-excerpt">{{ article.excerpt }}</p>
+                <div class="article-footer">
+                  <span class="article-author">{{ article.author }}</span>
+                  <span class="article-stats">
+                    <i class="iconfont ic-like"></i> {{ article.likes }}
+                    <i class="iconfont ic-comments"></i> {{ article.comments }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-links">
+          <div class="section-header">
+            <span class="section-name">快速入口</span>
+          </div>
+          <div class="links-grid">
+            <a href="#" class="link-item" v-for="link in quickLinks" :key="link.id">
+              <span class="link-icon">{{ link.icon }}</span>
+              <span class="link-text">{{ link.name }}</span>
+              <span class="link-arrow">›</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
       <div class="split-line"></div>
       <!--按需加载文章-->
       <article-list :articleList="articles.rows"></article-list>
@@ -100,6 +169,81 @@
         },
         moreButton: true,
         moreButtonLoading: false,
+        recommendedBooks: [
+          {
+            id: 1,
+            title: '活着',
+            author: '余华',
+            description: '讲述了一个人和他命运之间的友情，这是最为感人的友情，因为他们互相感激，同时也互相仇恨。',
+            cover: require('../assets/img/hot1.jpg'),
+            rating: '9.4',
+            readers: '125,890'
+          },
+          {
+            id: 2,
+            title: '三体',
+            author: '刘慈欣',
+            description: '文化大革命如火如荼进行的同时，军方探寻外星文明的绝秘计划"红岸工程"取得了突破性进展。',
+            cover: require('../assets/img/hot2.jpg'),
+            rating: '9.3',
+            readers: '210,456'
+          },
+          {
+            id: 3,
+            title: '百年孤独',
+            author: '加西亚·马尔克斯',
+            description: '《百年孤独》是魔幻现实主义文学的代表作，描写了布恩迪亚家族七代人的传奇故事。',
+            cover: require('../assets/img/hot3.jpg'),
+            rating: '9.2',
+            readers: '89,234'
+          }
+        ],
+        featuredArticles: [
+          {
+            id: 1,
+            title: '如何写出令人难忘的故事',
+            excerpt: '好的故事需要有引人入胜的开头、扣人心弦的情节和令人回味的结尾。本文将分享一些写作技巧...',
+            author: '写作大师',
+            cover: require('../assets/img/hot4.jpg'),
+            likes: '2,345',
+            comments: '156'
+          },
+          {
+            id: 2,
+            title: '程序员的自我修养：代码艺术',
+            excerpt: '优秀的代码不仅仅是能够运行，更应该是优雅、可维护和高效的。让我们一起探讨代码的艺术...',
+            author: '技术极客',
+            cover: require('../assets/img/hot5.png'),
+            likes: '3,890',
+            comments: '324'
+          },
+          {
+            id: 3,
+            title: '旅行的意义：在路上寻找自己',
+            excerpt: '旅行不仅是去看风景，更是一次心灵的洗礼。每一次出发，都是对未知的探索和对自我的发现...',
+            author: '旅行达人',
+            cover: require('../assets/img/hot6.jpg'),
+            likes: '5,678',
+            comments: '489'
+          },
+          {
+            id: 4,
+            title: '美食与生活：一道菜的故事',
+            excerpt: '每一道美食背后都有一个故事。让我们一起品味那些承载着记忆与情感的美味佳肴...',
+            author: '美食评论家',
+            cover: require('../assets/img/hot7.jpg'),
+            likes: '4,123',
+            comments: '267'
+          }
+        ],
+        quickLinks: [
+          { id: 1, name: '新手写作指南', icon: '✍️' },
+          { id: 2, name: '热门话题讨论', icon: '🔥' },
+          { id: 3, name: '专题精选集', icon: '📋' },
+          { id: 4, name: '作者排行榜', icon: '🏆' },
+          { id: 5, name: '投稿须知', icon: '📝' },
+          { id: 6, name: '社区规则', icon: '📏' }
+        ]
       }
     },
     mounted() {
@@ -253,5 +397,284 @@
   }
   .homepage .more-hot:hover {
     color: #ea6f5a;
+  }
+
+  .featured-section {
+    margin: 20px 0;
+  }
+
+  .featured-section .section-title {
+    margin-bottom: 20px;
+    padding: 15px 0;
+    border-bottom: 2px solid #f0f0f0;
+  }
+
+  .featured-section .section-title .title-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-right: 10px;
+  }
+
+  .featured-section .section-title .subtitle {
+    font-size: 13px;
+    color: #999;
+  }
+
+  .featured-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .featured-section .section-header .section-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    padding-left: 8px;
+    border-left: 3px solid #ea6f5a;
+  }
+
+  .featured-section .section-header .section-more {
+    font-size: 13px;
+    color: #999;
+    transition: color 0.3s ease;
+  }
+
+  .featured-section .section-header .section-more:hover {
+    color: #ea6f5a;
+  }
+
+  .recommended-books {
+    margin-bottom: 30px;
+  }
+
+  .recommended-books .book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .recommended-books .book-item {
+    display: flex;
+    padding: 15px;
+    background-color: #fafafa;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .recommended-books .book-item:hover {
+    background-color: #fff5f5;
+    box-shadow: 0 2px 12px rgba(234, 111, 90, 0.1);
+    transform: translateX(5px);
+  }
+
+  .recommended-books .book-cover {
+    width: 80px;
+    height: 110px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .recommended-books .book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .recommended-books .book-info {
+    flex: 1;
+    margin-left: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .recommended-books .book-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 5px 0;
+    transition: color 0.3s ease;
+  }
+
+  .recommended-books .book-item:hover .book-title {
+    color: #ea6f5a;
+  }
+
+  .recommended-books .book-author {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 8px 0;
+  }
+
+  .recommended-books .book-desc {
+    font-size: 12px;
+    color: #999;
+    margin: 0 0 10px 0;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .recommended-books .book-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #999;
+  }
+
+  .recommended-books .book-rating {
+    color: #ffa62f;
+    font-weight: 500;
+  }
+
+  .recommended-articles {
+    margin-bottom: 30px;
+  }
+
+  .recommended-articles .article-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .recommended-articles .article-card {
+    background-color: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .recommended-articles .article-card:hover {
+    border-color: #f5e1dc;
+    box-shadow: 0 4px 12px rgba(234, 111, 90, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .recommended-articles .article-cover {
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+  }
+
+  .recommended-articles .article-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .recommended-articles .article-card:hover .article-cover img {
+    transform: scale(1.05);
+  }
+
+  .recommended-articles .article-content {
+    padding: 12px;
+  }
+
+  .recommended-articles .article-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 8px 0;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.3s ease;
+  }
+
+  .recommended-articles .article-card:hover .article-title {
+    color: #ea6f5a;
+  }
+
+  .recommended-articles .article-excerpt {
+    font-size: 12px;
+    color: #999;
+    margin: 0 0 10px 0;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .recommended-articles .article-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #b4b4b4;
+  }
+
+  .recommended-articles .article-stats {
+    display: flex;
+    gap: 10px;
+  }
+
+  .recommended-articles .article-stats i {
+    margin-right: 3px;
+  }
+
+  .quick-links {
+    margin-bottom: 10px;
+  }
+
+  .quick-links .links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .quick-links .link-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #fafafa;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .quick-links .link-item:hover {
+    background-color: #fff5f5;
+    transform: scale(1.02);
+  }
+
+  .quick-links .link-icon {
+    font-size: 18px;
+    margin-right: 8px;
+  }
+
+  .quick-links .link-text {
+    flex: 1;
+    font-size: 13px;
+    color: #333;
+    transition: color 0.3s ease;
+  }
+
+  .quick-links .link-item:hover .link-text {
+    color: #ea6f5a;
+  }
+
+  .quick-links .link-arrow {
+    font-size: 14px;
+    color: #ccc;
+    transition: all 0.3s ease;
+  }
+
+  .quick-links .link-item:hover .link-arrow {
+    color: #ea6f5a;
+    transform: translateX(3px);
   }
 </style>
