@@ -75,41 +75,55 @@ export default {
     })
   },
   methods:{
+    // 模拟用户数据
+    getMockUsers() {
+      return [
+        {username: 'Lucy', password: '123456', uid: '1001', token: 'mock-token-lucy-1001'},
+        {username: 'qweasd', password: '123456', uid: '1002', token: 'mock-token-qweasd-1002'},
+        {username: 'iopjkl', password: '123456', uid: '1003', token: 'mock-token-iopjkl-1003'},
+        {username: 'jyf', password: '123', uid: '1004', token: 'mock-token-jyf-1004'}
+      ]
+    },
     // 提交登陆信息
     submit () {
       let username = this.username.trim();
       let password = this.password.trim();
       if(username === '' || password === ''){
         Message.error("账号密码不能为空")
-      }else {
-        this.$axios({
-          method: 'post',
-          url: '/login',
-          data: {
-            username: this.username,
-            password: this.password
-          }
+        return
+      }
+      
+      // 使用模拟数据进行登录验证
+      const users = this.getMockUsers()
+      const user = users.find(u => u.username === username && u.password === password)
+      
+      if (user) {
+        // 登录成功
+        localStorage['token'] = user.token
+        this.$axios.defaults.headers.Authorization = localStorage['token']
+        // 设置 cookie 一定要存 uuid整个系统依赖这个数据进行校验和存储
+        // 且必须先设置uuid的cookie再进行vuex的存储，因为vuex存储依赖cookie的uuid
+        Cookies.set('uuid', user.uid, {
+          expires: 1
         })
-          .then(res => {
-            localStorage['token'] = res.token
-            this.$axios.defaults.headers.Authorization = localStorage['token']
-            // 设置 cookie 一定要存 uuid整个系统依赖这个数据进行校验和存储
-            // 且必须先设置uuid的cookie再进行vuex的存储，因为vuex存储依赖cookie的uuid
-            Cookies.set('uuid', res.uid, {
-              expires: 1
-            })
-            Message.success('登录成功')
-            this.$store.dispatch('changeUserInfo',res)
+        Message.success('登录成功')
+        // 构建用户信息对象
+        const userInfo = {
+          username: user.username,
+          uid: user.uid,
+          token: user.token,
+          isChecked: this.isChecked
+        }
+        this.$store.dispatch('changeUserInfo', userInfo)
 
-            // 给提示留出时间，延迟跳转
-            setTimeout(() => {
-              let path = this.$route.query.redirect || '/';
-              this.$router.push({path:path})
-            }, 500)
-          })
-          .catch(err => {
-            console.log('err', err)
-          })
+        // 给提示留出时间，延迟跳转
+        setTimeout(() => {
+          let path = this.$route.query.redirect || '/';
+          this.$router.push({path:path})
+        }, 500)
+      } else {
+        // 登录失败
+        Message.error('用户名或密码错误')
       }
     },
     changeCheckStatus(){

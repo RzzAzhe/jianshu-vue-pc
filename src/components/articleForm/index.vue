@@ -283,7 +283,9 @@
         // 取得七牛返回的url
         let url = 'http://pjnp2p78o.bkt.clouddn.com/' + res.key
         // 将url插入markdown
-        this.$refs.md.$img2Url(this.pos, url)
+        if (this.$refs && this.$refs.md) {
+          this.$refs.md.$img2Url(this.pos, url)
+        }
       },
       operation() {
         let title = ''
