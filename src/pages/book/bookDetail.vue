@@ -23,9 +23,14 @@
           <i class="el-icon-reading"></i>
           开始阅读电子书
         </el-button>
-        <el-button type="info" size="large" class="action-btn collect-btn" @click="handleCollect">
-          <i class="el-icon-star-off"></i>
-          加入收藏
+        <el-button 
+          :type="isCollected ? 'warning' : 'info'" 
+          size="large" 
+          class="action-btn collect-btn" 
+          @click="handleCollect"
+        >
+          <i :class="isCollected ? 'el-icon-star-on' : 'el-icon-star-off'"></i>
+          {{ isCollected ? '已收藏' : '加入收藏' }}
         </el-button>
       </div>
 
@@ -77,11 +82,28 @@
           </div>
         </div>
       </div>
+
+      <div class="related-recommendations">
+        <h3 class="section-title">相关推荐</h3>
+        <div class="book-recommendations">
+          <div class="book-list">
+            <div class="book-item" v-for="book in relatedBooks" :key="book.title" @click="goToBookDetail(book)">
+              <img :src="book.img" :alt="book.title" class="book-cover">
+              <div class="book-info">
+                <h4 class="book-title">{{ book.title }}</h4>
+                <p class="book-author">作者：{{ book.author }}</p>
+                <p class="book-desc">{{ book.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import { Message } from 'element-ui'
 
 export default {
@@ -91,41 +113,121 @@ export default {
       bookInfo: {
         title: '',
         author: '',
-        description: ''
+        description: '',
+        img: ''
       },
       bookCovers: {
         '活着': require('../../assets/img/editor1.png'),
         '百年孤独': require('../../assets/img/editor2.jpg'),
         '追风筝的人': require('../../assets/img/editor3.jpg'),
         '解忧杂货店': require('../../assets/img/editor4.png')
-      }
+      },
+      allBooks: [
+        { 
+          title: '活着', 
+          author: '余华', 
+          description: '讲述一个人和他的命运之间的友情',
+          img: require('../../assets/img/editor1.png')
+        },
+        { 
+          title: '百年孤独', 
+          author: '加西亚·马尔克斯', 
+          description: '魔幻现实主义文学的代表作',
+          img: require('../../assets/img/editor2.jpg')
+        },
+        { 
+          title: '追风筝的人', 
+          author: '卡勒德·胡赛尼', 
+          description: '关于友谊、背叛与救赎的感人故事',
+          img: require('../../assets/img/editor3.jpg')
+        },
+        { 
+          title: '解忧杂货店', 
+          author: '东野圭吾', 
+          description: '一个关于时间、命运与温暖的故事',
+          img: require('../../assets/img/editor4.png')
+        }
+      ]
     }
   },
   computed: {
+    ...mapState({
+      collectionBooks: state => state.Users.collectionBooks || [],
+      userInfo: state => state.Users.user
+    }),
     bookCover() {
       return this.bookCovers[this.bookInfo.title] || require('../../assets/img/editor1.png')
+    },
+    isCollected() {
+      return this.collectionBooks.some(b => b.title === this.bookInfo.title)
+    },
+    relatedBooks() {
+      return this.allBooks.filter(b => b.title !== this.bookInfo.title)
     }
   },
   mounted() {
-    const { title, author, description } = this.$route.query
-    this.bookInfo = {
-      title: title || '活着',
-      author: author || '余华',
-      description: description || '讲述一个人和他的命运之间的友情'
+    this.initPage()
+  },
+  watch: {
+    '$route'(to, from) {
+      this.initPage()
     }
   },
   methods: {
+    initPage() {
+      const { title, author, description } = this.$route.query
+      this.bookInfo = {
+        title: title || '活着',
+        author: author || '余华',
+        description: description || '讲述一个人和他的命运之间的友情',
+        img: this.bookCovers[title || '活着'] || require('../../assets/img/editor1.png')
+      }
+    },
     handleBuy() {
       Message.info('正在跳转购买页面...')
     },
     handleRead() {
+      const bookWithImg = {
+        ...this.bookInfo,
+        img: this.bookCover
+      }
+      this.$store.dispatch('addToReadingHistory', bookWithImg)
       Message.info('正在打开电子书阅读器...')
     },
     handleCollect() {
-      Message.success('已加入收藏夹')
+      if (!this.userInfo) {
+        this.$router.push({
+          path: '/signIn',
+          query: { redirect: this.$route.fullPath }
+        })
+        return
+      }
+      
+      const bookWithImg = {
+        ...this.bookInfo,
+        img: this.bookCover
+      }
+      
+      if (this.isCollected) {
+        this.$store.dispatch('removeFromCollection', bookWithImg)
+        Message.success('已取消收藏')
+      } else {
+        this.$store.dispatch('addToCollection', bookWithImg)
+        Message.success('已加入收藏夹')
+      }
     },
     handleSample() {
       Message.info('正在打开试读章节...')
+    },
+    goToBookDetail(book) {
+      this.$router.push({
+        path: '/bookDetail',
+        query: {
+          title: book.title,
+          author: book.author,
+          description: book.description
+        }
+      })
     }
   }
 }
@@ -243,6 +345,14 @@ export default {
   background-color: #888;
 }
 
+.collect-btn.el-button--warning {
+  background-color: #e6a23c;
+}
+
+.collect-btn.el-button--warning:hover {
+  background-color: #ebb563;
+}
+
 .book-content {
   background-color: #fff;
   border-radius: 8px;
@@ -355,6 +465,85 @@ export default {
   color: #ea6f5a;
 }
 
+.related-recommendations {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 30px;
+  margin-top: 20px;
+}
+
+.book-recommendations {
+  margin-top: 10px;
+}
+
+.book-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.book-item {
+  display: flex;
+  width: calc(50% - 10px);
+  padding: 15px;
+  background-color: #fafafa;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.book-item:hover {
+  border-color: #ea6f5a;
+  box-shadow: 0 2px 8px rgba(234, 111, 90, 0.1);
+  background-color: #fff;
+}
+
+.book-cover {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 12px;
+}
+
+.book-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.book-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 4px 0;
+  transition: color 0.3s ease;
+}
+
+.book-item:hover .book-title {
+  color: #ea6f5a;
+}
+
+.book-author {
+  font-size: 12px;
+  color: #969696;
+  margin: 0 0 6px 0;
+}
+
+.book-desc {
+  font-size: 12px;
+  color: #787878;
+  margin: 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 @media (max-width: 768px) {
   .book-header {
     flex-direction: column;
@@ -373,6 +562,10 @@ export default {
 
   .reading-options {
     flex-direction: column;
+  }
+
+  .book-item {
+    width: 100%;
   }
 }
 </style>
