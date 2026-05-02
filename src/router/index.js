@@ -10,6 +10,9 @@ const ArticleHistory = (resolve)=> require(['../pages/article/articleHistory.vue
 const Download = (resolve)=> require([ '../pages/download'],resolve);
 const Author = (resolve)=> require(['../pages/author'],resolve);
 const BookDetail = (resolve)=> require(['../pages/book/bookDetail.vue'],resolve);
+const Profile = (resolve)=> require(['../pages/profile/index.vue'],resolve);
+const TagDetail = (resolve)=> require(['../pages/tag/index.vue'],resolve);
+const Follow = (resolve)=> require(['../pages/follow/index.vue'],resolve);
 
 Vue.use(Router);
 
@@ -64,6 +67,27 @@ const router = new Router({
       path:'/bookDetail',
       name:'bookDetail',
       component:BookDetail
+    },
+    {
+      path:'/profile',
+      name:'profile',
+      meta:{
+        requireAuth: true
+      },
+      component:Profile
+    },
+    {
+      path:'/tagDetail',
+      name:'tagDetail',
+      component:TagDetail
+    },
+    {
+      path:'/follow',
+      name:'follow',
+      meta:{
+        requireAuth: true
+      },
+      component:Follow
     }
   ]
 })

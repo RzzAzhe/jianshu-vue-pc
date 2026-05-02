@@ -22,6 +22,7 @@ export const changeAuthorInfo = ({commit},payload)=>{
 
 export const getUserInfo = ({commit,state},str) => {
   commit(types.GET_USER_INFO,str);
+  commit(types.GET_USER_COLLECTIONS);
 };
 
 export const changeUserInfo = ({commit},payload)=>{
@@ -37,4 +38,36 @@ export const getArticle = ({commit,state},payload) => {
 };
 export const updateArticle = ({commit,state},payload) => {
   commit(types.UPDATE_ARTICLE,payload);
+};
+
+export const addToCollection = ({commit,state},book) => {
+  commit(types.ADD_TO_COLLECTION, book);
+};
+
+export const removeFromCollection = ({commit,state},book) => {
+  commit(types.REMOVE_FROM_COLLECTION, book);
+};
+
+export const addToReadingHistory = ({commit,state},book) => {
+  commit(types.ADD_TO_READING_HISTORY, book);
+};
+
+export const removeFromHistory = ({commit,state},index) => {
+  commit(types.REMOVE_FROM_HISTORY, index);
+};
+
+export const followTag = ({commit,state},tag) => {
+  commit(types.FOLLOW_TAG, tag);
+};
+
+export const unfollowTag = ({commit,state},tagName) => {
+  commit(types.UNFOLLOW_TAG, tagName);
+};
+
+export const followAuthor = ({commit,state},author) => {
+  commit(types.FOLLOW_AUTHOR, author);
+};
+
+export const unfollowAuthor = ({commit,state},authorName) => {
+  commit(types.UNFOLLOW_AUTHOR, authorName);
 };

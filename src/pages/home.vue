@@ -155,8 +155,12 @@
         clearInterval(this.timer);
       },
       viewMore(theme) {
-        this.$store.dispatch('confirmAuthor', theme);
-        this.$router.push('/author');
+        this.$router.push({
+          path: '/tagDetail',
+          query: {
+            name: theme
+          }
+        });
       },
       goToBookDetail(book) {
         this.$router.push({

@@ -30,7 +30,7 @@
           <img :src="user.header_url"/><i class="el-icon-caret-bottom updown"></i>
         </span>
         <el-dropdown-menu slot="dropdown">
-          <el-dropdown-item><i class="icon-ali-geren orange"></i> 我的主页</el-dropdown-item>
+          <el-dropdown-item command="profile"><i class="icon-ali-geren orange"></i> 个人中心</el-dropdown-item>
           <el-dropdown-item><i class="icon-ali-shoucang orange"></i> 收藏的文章</el-dropdown-item>
           <el-dropdown-item><i class="icon-ali-xihuan orange"></i> 喜欢的文章</el-dropdown-item>
           <el-dropdown-item><i class="icon-ali-renminbi orange"></i> 已购内容</el-dropdown-item>
@@ -59,7 +59,7 @@
           </router-link>
         </li>
         <li class="tab" v-if="navShow" >
-          <router-link to="/author">
+          <router-link to="/follow">
             <span class="menu-text">关注</span>
           </router-link>
         </li>
@@ -189,6 +189,8 @@
       setting(command) {
         if(command === 'logout'){
           this.logout()
+        } else if(command === 'profile'){
+          this.$router.push('/profile')
         }
       },
       logout(){
